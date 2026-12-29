@@ -18,7 +18,7 @@ No computador, abra `index.html` no navegador. Não há instalação, servidor n
 - Sinais de golpe e lista de atendimento gratuito
 - Link para compartilhar cada resposta
 - Agenda de 2027 para baixar no calendário
-- Regra principal de 17 setores, como restaurantes, combustíveis e importação
+- Regra principal de 24 setores, como restaurantes, combustíveis e importação
 - Dúvidas frequentes, boatos e termos explicados
 - Uma página por situação, para quem chega pela busca
 

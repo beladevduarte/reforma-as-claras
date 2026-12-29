@@ -38,7 +38,7 @@ por('dados', json({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', name: 'Reforma às Claras', url: SITE, inLanguage: 'pt-BR', author: { '@type': 'Person', name: 'Isabela Duarte', url: 'https://beladevduarte.github.io/' } },
   { '@type': 'FAQPage', mainEntity: C.duvidas.map(d => ({ '@type': 'Question', name: d[0], acceptedAnswer: { '@type': 'Answer', text: d[1] } })) }] }));
 por('duvidas', '\n' + C.duvidas.map(duvida).join('\n') + '\n');
-por('setores', `\n<p>${REGIME}</p>\n${C.setores.map(setor).join('\n')}\n<h3>O que este guia ainda não explica</h3>\n<p>Se um destes assuntos for o seu caso, procure o ${link('portal')} ou um contador.</p>\n${lista(C.ausentes)}\n`);
+por('setores', `\n<p>${REGIME}</p>\n${C.setores.map(setor).join('\n')}\n<h3>O que confirmar antes de decidir</h3>\n<p>O guia traz a regra principal. Confira estes pontos no ${link('portal')} ou com um contador.</p>\n${lista(C.limites)}\n`);
 por('guias', guias());
 fs.writeFileSync(path.join(raiz, 'index.html'), inicio);
 

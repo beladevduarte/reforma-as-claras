@@ -97,7 +97,7 @@
     e.preventDefault(); var alvo = $('conta'), p = numero('c-preco'), i = numero('c-icms'); alvo.replaceChildren();
     if (!p || isNaN(p) || isNaN(i) || i >= p || p > 1e10) { alvo.append(el('p', { class: 'veredito verificar' }, 'Preencha o preço só com números. O ICMS ou ISS precisa ser menor que o preço.')); return; }
     var r = R.calcularVenda(Math.round(p * 100), Math.round((i || 0) * 100), $('c-red').value), par = function (a, b) { return el('div', {}, el('dt', {}, a), el('dd', {}, R.reais(b))); };
-    alvo.append(el('dl', { class: 'soma' }, par('CBS', r.cbs), par('IBS', r.ibs), par('Total para quem compra', r.total)), el('p', { class: 'nota' }, 'Conta feita sobre ' + R.reais(r.base) + ', que é o preço sem ICMS e ISS. Não inclui IPI nem Imposto Seletivo.'));
+    alvo.append(el('dl', { class: 'soma' }, par('CBS', r.cbs), par('IBS', r.ibs), par('Total para quem compra', r.total)), el('p', { class: 'nota' }, 'Conta feita sobre ' + R.reais(r.base) + ', que é o preço sem ICMS e ISS. Não inclui IPI nem Imposto Seletivo.' + ({ 40: ' Gorjeta e comissão do aplicativo de entrega podem sair do preço antes da conta.', 50: ' Imóvel tem descontos na base que esta conta não aplica.', 70: ' No aluguel residencial, há desconto por imóvel que esta conta não aplica.' }[$('c-red').value] || '')));
   });
 
   // Notas
