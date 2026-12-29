@@ -18,7 +18,8 @@ No computador, abra `index.html` no navegador. Não há instalação, servidor n
 - Sinais de golpe e lista de atendimento gratuito
 - Link para compartilhar cada resposta
 - Agenda de 2027 para baixar no calendário
-- Boatos e termos explicados
+- Dúvidas frequentes, boatos e termos explicados
+- Uma página por situação, para quem chega pela busca
 
 Os arquivos de nota são lidos no aparelho. A política de segurança da página bloqueia envio de dados pela rede.
 
@@ -31,6 +32,7 @@ A conferência não mostra se o fornecedor pagou o imposto, se a nota foi cancel
 - Visual: `estilo.css`. As fontes Spectral e Hanken Grotesk ficam em `fontes/`, com as licenças abertas ao lado, e são servidas pelo próprio site.
 - Leitor de PDF: `leitor-pdf.js` é gerado de `ferramentas/leitor-pdf.entrada.mjs` com `pdfjs-dist` 5.7.284 e esbuild (formato iife, minificado). Só carrega quando alguém escolhe um PDF.
 - Textos, datas e fontes: `conteudo.js`. Atualize também o campo `conferido`: depois de 30 dias, a página avisa que o conteúdo pode estar velho.
+- Páginas por situação, dúvidas do `index.html` e `sitemap.xml`: são gerados. Depois de mudar `conteudo.js`, rode `node ferramentas/gerar-paginas.mjs`.
 - Limites de autônomo, MEI, aluguel e salário mínimo: `LIMITES` em `regras.js`. O do aluguel é valor de referência e muda com a inflação.
 - Alíquotas por período: função `aliquotas` em `regras.js`. As de 2028 ainda não estão incluídas.
 - Tabela de códigos: baixe a versão nova do repositório da Receita e rode `node ferramentas/gerar-dados.mjs <pasta>`.

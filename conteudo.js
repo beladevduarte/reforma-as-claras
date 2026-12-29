@@ -13,6 +13,10 @@
     locacao: ['Cartilha da Receita sobre locação', 'https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/cartilhas-e-folhetos/cartilhas-da-reforma-tributaria-do-consumo/cartilha_receita_federal_locacao_imoveis.pdf'],
     lc238: ['LC 238/2026', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm'],
     cgsn: ['Resolução CGSN 196/2026', 'https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719'],
+    cgsn190: ['Resolução CGSN 190/2026', 'https://www.normaslegais.com.br/legislacao/Resolucao-cgsn-190-2026.htm'],
+    cgsn195: ['Resolução CGSN 195/2026', 'https://www.legisweb.com.br/legislacao/?id=503248'],
+    perdao: ['Receita: perdão das dívidas do MEI', 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido'],
+    seletivo: ['Lei 15.588/2026', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm'],
     stf: ['Notícia do julgamento', 'https://conjur.com.br/2026-dez-22/dino-pede-destaque-e-interrompe-julgamento-sobre-adiamento-da-reforma-tributaria/'],
     simulador: ['Página da reforma no Sebrae', 'https://sebrae.com.br/subsites/reforma-tributaria'],
     cashback: ['Cartilha da Receita sobre cashback', 'https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/cartilhas-e-folhetos/cartilhas-da-reforma-tributaria-do-consumo/cartilha_receita_federal_cashback.pdf'],
@@ -22,7 +26,7 @@
     naf: ['Página do NAF na Receita', 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/cidadania-fiscal/naf']
   };
   g.CONTEUDO = {
-    conferido: '2026-12-28', links: L,
+    conferido: '2026-12-29', links: L,
     perfis: [
       { id: 'consumo', nome: 'Compro para mim ou para a minha casa', resumo: 'Você não precisa se cadastrar, declarar nem pagar nada por fora. O imposto já vem na compra.', verificador: 'cashback',
         agora: ['Nada muda na sua compra. Se a nota mostrar CBS e IBS, é teste: esse valor não pode ser cobrado a mais.'],
@@ -40,10 +44,10 @@
         agora: ['Confira a receita do ano. O limite de R$ 3,6 milhões é corrigido pela inflação.', 'Abaixo dele, o CNPJ de produtor não é exigido até 31 de dezembro de 2028. O CPF e a inscrição estadual continuam valendo.'],
         marco: ['Acima do limite, ou por escolha, você apura CBS e IBS e pode descontar o imposto das compras.', 'Quem fica de fora ainda gera um crédito calculado por regra própria para a empresa que compra.'],
         perguntas: ['Vale a pena entrar no regime para aproveitar créditos?', 'Meus compradores pedem o CNPJ?', 'Minha inscrição estadual está em dia?'], base: [['guiapf'], ['lc214', 'arts. 164 a 168']] },
-      { id: 'mei', nome: 'Tenho MEI', resumo: 'O MEI continua, com valor fixo mensal no DAS, e o limite de faturamento sobe.',
-        agora: ['Para o faturamento de 2026, o limite ainda é R$ 81 mil. Não use o limite novo para o ano que passou.', 'Continue pagando o DAS. Desconfie de cobrança avulsa de CBS ou IBS em nome do MEI.'],
-        marco: ['Em 2027, o limite passa a R$ 110 mil por ano. Em 2028, a R$ 140 mil. A lei condiciona o aumento à previsão no orçamento.', 'O valor fixo continua. Confira o boleto no Portal do Simples Nacional.', 'Empresa que compra de MEI não recebe crédito de CBS e IBS, salvo exceções. Se seus clientes são empresas, o preço pode entrar na conversa.'],
-        perguntas: ['Meus clientes são empresas que tomam crédito?', 'Meu emissor de nota está pronto para março?', 'Ainda faz sentido ficar no MEI?'], base: [['lc238', 'arts. 1º a 3º'], ['cgsn', 'MEI não gera crédito'], ['cartilha']] },
+      { id: 'mei', nome: 'Tenho MEI', resumo: 'O MEI continua, com valor fixo mensal no DAS. O limite de faturamento sobe, e a nota passa a valer para toda venda.',
+        agora: ['Para o faturamento de 2026, o limite ainda é R$ 81 mil. Não use o limite novo para o ano que passou.', 'A partir de 1º de janeiro, a regra é emitir documento fiscal em toda venda, também para pessoa física. Para quem não tem CNPJ, pode ser um só por mês, sem listar os clientes. A resolução também aceita a declaração anual (DASN-Simei) para essas vendas.', 'A parte do INSS do DAS vencida até 13 de outubro de 2026 é perdoada a partir de 1º de janeiro, sem pedido. ICMS e ISS continuam devidos.', 'Para não perder o perdão, pague em dia o DAS de janeiro a junho de 2027. Desconfie de cobrança avulsa de CBS ou IBS em nome do MEI.'],
+        marco: ['Em 2027, o limite passa a R$ 110 mil por ano. Em 2028, a R$ 140 mil. A lei condiciona o aumento à previsão no orçamento.', 'O valor fixo continua. Confira o boleto no Portal do Simples Nacional.', 'O MEI não precisa destacar CBS e IBS nas notas que emite.', 'Empresa que compra de MEI não recebe crédito de CBS e IBS, salvo exceções. Se seus clientes são empresas, o preço pode entrar na conversa.'],
+        perguntas: ['Meus clientes são empresas que tomam crédito?', 'Como vou emitir nota das vendas para pessoa física?', 'Ainda faz sentido ficar no MEI?'], base: [['lc238', 'arts. 1º a 6º'], ['cgsn190', 'arts. 106 a 106-B'], ['cgsn195'], ['cgsn', 'nota mensal e crédito'], ['perdao'], ['cartilha']] },
       { id: 'simples-pessoas', nome: 'Simples Nacional, vendo para pessoas', resumo: 'O Simples continua. Como quem compra é pessoa física, o crédito de imposto pesa pouco na sua venda.',
         agora: ['Você não precisa destacar CBS e IBS até 28 de fevereiro, se não optou pelo regime regular.', 'Peça ao fornecedor do seu sistema a data da atualização.'],
         marco: ['As notas passam a ter os novos campos em 1º de março.', 'CBS e IBS continuam dentro do DAS, a menos que você tenha escolhido pagar por fora.'],
@@ -64,6 +68,7 @@
     agenda: [
       { d: '2027-01-01', t: 'Notas usam CBS de 10,4% e IBS de 0,1%', x: 'Ainda como teste, sem cobrança.', p: ['regular', 'contabil'], b: 'comunicado' },
       { d: '2027-01-01', t: 'CNPJ para pessoa física que é contribuinte', x: 'Vale para autônomo ou locador que passa dos limites. É só cadastro, não abre empresa.', p: ['autonomo', 'aluguel', 'contabil'], b: 'guiapf' },
+      { d: '2027-01-01', t: 'MEI: nota em toda venda e perdão de dívidas', x: 'A nota passa a valer também para pessoa física. O perdão da parte do INSS é automático e exige o DAS em dia de janeiro a junho.', p: ['mei', 'contabil'], b: 'perdao' },
       { d: '2027-01-04', t: 'Reabre o ambiente BETA da Receita', x: 'Para visualizar e testar a apuração.', p: ['regular', 'contabil'], b: 'comunicado' },
       { d: '2027-02-28', t: 'Último dia do período de teste', x: 'Também é o último dia de PIS e Cofins.', p: [], b: 'comunicado' },
       { d: '2027-03-01', t: 'Começa a cobrança de CBS, IBS e Imposto Seletivo', x: 'O Simples passa a emitir notas com os novos campos. Locação e condomínio entram na nota de serviço.', p: [], b: 'comunicado', forte: true },
@@ -92,6 +97,20 @@
       ['Baixa renda e MEI', 'Núcleo de Apoio Contábil e Fiscal (NAF)', 'Atendimento gratuito em faculdades parceiras da Receita. Pergunte se a unidade atende sobre a reforma.', 'naf'],
       ['Famílias', 'Posto do CadÚnico no seu município', 'Para se inscrever ou atualizar renda e endereço. É esse cadastro que dá acesso ao cashback.', 'cashback']
     ],
+    duvidas: [
+      ['Quando começa a cobrança da reforma tributária?', 'Em 1º de março de 2027, para CBS, IBS e Imposto Seletivo. Em janeiro e fevereiro, os valores que aparecem na nota são teste. A data vale por decisão do ministro relator no STF, que ainda será julgada em sessão presencial.', ['comunicado', 'stf'], ['consumo', 'simples-pessoas', 'simples-empresas', 'regular', 'contabil']],
+      ['Quais impostos acabam?', 'PIS e Cofins valem até 28 de fevereiro de 2027. O IPI vai a zero para quase todos os produtos, com exceção ligada à Zona Franca de Manaus. ICMS e ISS diminuem de 2029 a 2032 e deixam de existir em 2033.', ['comunicado', 'cartilha', 'ec132'], ['consumo', 'regular', 'contabil']],
+      ['Tudo vai ficar 10,5% mais caro?', 'Não. CBS e IBS não se somam ao preço de hoje: a CBS entra no lugar de tributos que já estavam embutidos. Cada preço pode subir, cair ou ficar igual, e quem decide é o vendedor.', ['cartilha'], ['consumo']],
+      ['A reforma muda imposto de renda, salário ou Pix?', 'Não. Ela trata do consumo. Salário e transferência por Pix não pagam CBS nem IBS, e o imposto de renda segue regras próprias.', ['lc214', 'cartilha'], ['consumo', 'autonomo', 'aluguel']],
+      ['O que paga o Imposto Seletivo?', 'Itens destes grupos: veículos, embarcações e aeronaves, cigarros, bebidas alcoólicas, bebidas açucaradas, minérios, loterias, apostas e fantasy sport. A lei zera a alíquota em alguns casos, como a dos minérios em 2027.', ['cartilha', 'seletivo'], ['consumo', 'regular']],
+      ['Remédio, saúde e escola pagam CBS e IBS?', 'Pagam menos ou nada. Ficam com alíquota zero os remédios registrados para câncer, diabetes, doenças do coração, HIV e doenças raras, os da Farmácia Popular, vacinas e absorventes. Os demais remédios, os serviços de saúde e a educação têm redução de 60% na alíquota, não no preço.', ['cartilha', 'lc214'], ['consumo']],
+      ['Vou vender um imóvel. Pago os novos tributos?', 'Quem vende a própria casa, em regra, não paga. A pessoa física entra se vendeu mais de 3 imóveis no ano anterior, ou mais de 1 que ela mesma construiu nos últimos 5 anos. Passar desses limites no próprio ano também conta. Imposto de renda e ITBI não mudam por isso.', ['lc214'], ['consumo', 'aluguel']],
+      ['Condomínio paga CBS e IBS?', 'O condomínio de prédio ou de casas não é contribuinte, a menos que escolha entrar no regime. As empresas que prestam serviço a ele seguem as próprias regras.', ['lc214'], ['consumo', 'contabil']],
+      ['MEI precisa emitir nota para pessoa física?', 'A partir de 1º de janeiro de 2027, sim. Para pessoa física sem CNPJ, a regra aceita um documento por mês, sem identificar cada cliente, ou a declaração anual DASN-Simei. Para serviço, usa-se o emissor nacional de NFS-e; para mercadoria, de preferência, a Nota Fiscal Fácil. Os dois são gratuitos.', ['cgsn190', 'cgsn195', 'cgsn'], ['mei', 'contabil']],
+      ['As dívidas do MEI foram perdoadas?', 'A parte do INSS do DAS vencida até 13 de outubro de 2026 é cancelada a partir de 1º de janeiro de 2027, com juros e multa, sem pedido. Quem continua como MEI precisa pagar em dia o DAS de janeiro a junho. ICMS e ISS não entram, e o que já foi pago não volta. Quem discute a dívida na Justiça precisa desistir da ação e fazer um requerimento.', ['perdao', 'lc238'], ['mei', 'contabil']],
+      ['Errei CBS ou IBS na nota. Tem multa?', 'Até 28 de fevereiro de 2027, o erro não gera punição para quem cumpre os requisitos do Programa de Conformidade da Receita. Use esse prazo para corrigir o sistema antes da cobrança.', ['comunicado'], ['regular', 'contabil']]
+    ],
+    ausentes: ['Combustíveis, bancos, seguros e planos de saúde', 'Hotéis, bares, restaurantes, turismo e transporte de passageiros', 'Importação, exportação e Zona Franca de Manaus', 'Contratos com o governo', 'Construtoras, loteamentos e incorporação', 'Cooperativas e entidades sem fins lucrativos'],
     termos: [['Cashback', 'Devolução de parte do imposto a famílias de baixa renda inscritas no CadÚnico.'], ['CBS', 'Contribuição federal que substitui PIS e Cofins.'], ['IBS', 'Imposto de estados e municípios que substitui ICMS e ISS aos poucos, até 2032.'], ['Imposto Seletivo', 'Tributo sobre itens nocivos à saúde ou ao meio ambiente, como cigarro e bebida alcoólica.'], ['Crédito', 'Imposto pago nas compras que a empresa desconta do que deve nas vendas.'], ['Destaque', 'Campos da nota que mostram o valor de CBS e IBS.'], ['Split payment', 'Pagamento dividido: o banco separa o imposto na hora em que a venda é paga. Ainda sem data obrigatória.'], ['Nanoempreendedor', 'Pessoa física que trabalha por conta em ocupação permitida ao MEI, sem ser MEI, e recebe menos da metade do limite dele.'], ['RAD', 'Recolhimento pelo adquirente: a empresa que compra paga o imposto daquela compra.'], ['cClassTrib', 'Código de seis números que liga o item da nota à regra da lei.'], ['NCM', 'Código de oito números que identifica a mercadoria.'], ['Apuração assistida', 'Conta do imposto que a Receita apresenta pronta para a empresa conferir.']]
   };
   if (typeof module !== 'undefined') module.exports = g.CONTEUDO;
