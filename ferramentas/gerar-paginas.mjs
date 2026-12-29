@@ -24,7 +24,9 @@ const lista = xs => `<ul>${xs.map(x => `<li>${h(x)}</li>`).join('')}</ul>`;
 const dia = iso => iso.split('-').reverse().join('/');
 const json = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const duvida = d => `<details class="duvida"><summary>${h(d[0])}</summary><p>${h(d[1])}</p><p class="base">Base: ${d[2].map(link).join('; ')}</p></details>`;
-const guias = atual => `<ul>${C.perfis.filter(p => p.id !== atual).map(p => `<li><a href="${PAGINAS[p.id][0]}.html">${h(PAGINAS[p.id][1])}</a></li>`).join('')}</ul>`;
+const setor = s => `<details class="duvida"><summary>${h(s[0])}</summary><p>${h(s[1])}</p><p class="base">Base: ${s[2].map(b => link(b[0]) + (b[1] ? ', ' + h(b[1]) : '')).join('; ')}</p></details>`;
+const REGIME = 'Em geral, estas regras valem para quem está no regime regular. Empresa que paga CBS e IBS dentro do DAS segue a tabela do Simples.';
+const guias = atual => `<ul>${C.perfis.filter(p => p.id !== atual).map(p => `<li><a href="${PAGINAS[p.id][0]}.html">${h(PAGINAS[p.id][1])}</a></li>`).join('')}${atual === 'setores' ? '' : '<li><a href="setores.html">Regras por setor</a></li>'}</ul>`;
 
 let inicio = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
 const por = (nome, html) => {
@@ -35,15 +37,18 @@ const por = (nome, html) => {
 por('dados', json({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', name: 'Reforma às Claras', url: SITE, inLanguage: 'pt-BR', author: { '@type': 'Person', name: 'Isabela Duarte', url: 'https://beladevduarte.github.io/' } },
   { '@type': 'FAQPage', mainEntity: C.duvidas.map(d => ({ '@type': 'Question', name: d[0], acceptedAnswer: { '@type': 'Answer', text: d[1] } })) }] }));
-por('duvidas', '\n' + C.duvidas.map(duvida).join('\n') + `\n<h3>O que este guia ainda não explica</h3>\n<p>Estes assuntos têm regras próprias. Se um deles for o seu caso, procure o ${link('portal')} ou um contador.</p>\n${lista(C.ausentes)}\n`);
+por('duvidas', '\n' + C.duvidas.map(duvida).join('\n') + '\n');
+por('setores', `\n<p>${REGIME}</p>\n${C.setores.map(setor).join('\n')}\n<h3>O que este guia ainda não explica</h3>\n<p>Se um destes assuntos for o seu caso, procure o ${link('portal')} ou um contador.</p>\n${lista(C.ausentes)}\n`);
 por('guias', guias());
 fs.writeFileSync(path.join(raiz, 'index.html'), inicio);
 
+const icones = inicio.match(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g).join('\n');
 const csp = inicio.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)[0];
 const rodape = inicio.match(/<footer>[\s\S]*?<\/footer>/)[0];
 const menu = inicio.match(/<nav [\s\S]*?<\/nav>/)[0].replace(/href="#/g, 'href="index.html#');
-for (const p of C.perfis) {
-  const [slug, , titulo, desc] = PAGINAS[p.id], url = SITE + slug + '.html', ds = C.duvidas.filter(d => d[3].includes(p.id));
+const paginas = C.perfis.map(p => ({ p, meta: PAGINAS[p.id] })).concat({ p: { id: 'setores', resumo: 'Alguns setores têm alíquota, base ou forma de cobrança próprias. Veja a regra principal de cada um, com a lei ao lado.' }, meta: ['setores', 'Regras por setor', 'Reforma tributária por setor: restaurantes, hotéis, combustíveis e outros', 'CBS e IBS em 2027 para restaurantes, hotéis, imóveis, combustíveis, bancos, planos de saúde, importação, exportação, governo e entidades.'] });
+for (const { p, meta } of paginas) {
+  const [slug, nome, titulo, desc] = meta, url = SITE + slug + '.html', geral = p.id === 'setores', ds = C.duvidas.filter(d => d[3].includes(p.id)), ss = geral ? C.setores : C.setores.filter(s => s[3].includes(p.id));
   const datas = C.agenda.filter(a => !a.p.length || a.p.includes(p.id));
   const pe = rodape.replace(/<p>Tabela de códigos:[\s\S]*?<\/p>\s*/, '').replace(/<!-- guias:inicio -->[\s\S]*?<!-- guias:fim -->/, () => guias(p.id));
   const aviso = p.id === 'consumo' ? 'Vale perguntar na loja' : p.id === 'contabil' ? 'Perguntas para a equipe' : 'Perguntas para levar ao contador';
@@ -60,8 +65,8 @@ ${csp}
 <meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Reforma às Claras"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${h(titulo)}"><meta property="og:description" content="${h(desc)}"><meta property="og:image" content="${SITE}capa.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <title>${h(titulo)}</title>
-${json({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Reforma às Claras', item: SITE }, { '@type': 'ListItem', position: 2, name: PAGINAS[p.id][1], item: url }] })}
-<link rel="icon" href="icone.svg" type="image/svg+xml">
+${json({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Reforma às Claras', item: SITE }, { '@type': 'ListItem', position: 2, name: nome, item: url }] })}
+${icones}
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -74,9 +79,9 @@ ${json({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListEl
   <section class="abertura interna">
     <h1>${h(titulo)}</h1>
     <p class="linha">${h(p.resumo)}</p>
-    <a class="botao" href="index.html#caso=${p.id}">${p.verificador ? 'Verificar o meu caso' : 'Abrir no guia completo'}</a>
+    <a class="botao" href="index.html#${geral ? 'perfil' : 'caso=' + p.id}">${geral ? 'Ver o que muda para mim' : p.verificador ? 'Verificar o meu caso' : 'Abrir no guia completo'}</a>
     <p class="nota">Conteúdo conferido em ${dia(C.conferido)}.</p>
-  </section>
+  </section>${geral ? '' : `
   <section><h2>O que muda</h2>
     <div class="tempo"><div><h3>Até 28 de fevereiro</h3>${lista(p.agora)}</div><div><h3>A partir de 1º de março</h3>${lista(p.marco)}</div></div>
     <div><h3>${aviso}</h3>${lista(p.perguntas)}
@@ -84,9 +89,12 @@ ${json({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListEl
   </section>
   <section><h2>Datas de 2027</h2>
     <div class="linhas">${datas.map(a => `<div${a.forte ? ' class="forte"' : ''}><span class="quando">${dia(a.d)}</span><div><b>${h(a.t)}</b><p>${h(a.x)} ${link(a.b)}</p></div></div>`).join('')}</div>
-  </section>${ds.length ? `
+  </section>`}${ds.length ? `
   <section><h2>Dúvidas frequentes</h2>
     <div>${ds.map(duvida).join('\n')}</div>
+  </section>` : ''}${ss.length ? `
+  <section><h2>${geral ? 'Setores' : 'Setores com regra própria'}</h2>
+    <div><p>${REGIME}</p>${ss.map(setor).join('\n')}</div>
   </section>` : ''}
 </main>
 ${pe}
@@ -94,6 +102,6 @@ ${pe}
 </html>
 `);
 }
-const urls = ['', ...C.perfis.map(p => PAGINAS[p.id][0] + '.html')];
+const urls = ['', ...paginas.map(x => x.meta[0] + '.html')];
 fs.writeFileSync(path.join(raiz, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${C.conferido}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('Páginas geradas: ' + urls.length);
