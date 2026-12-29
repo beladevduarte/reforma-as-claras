@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Isabela Duarte">
+<meta name="description" content="Guia gratuito da reforma tributária: o que muda para cada perfil, prazos, alíquota por produto e conferência de notas fiscais no próprio navegador.">
+<link rel="canonical" href="https://beladevduarte.github.io/reforma-as-claras/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://beladevduarte.github.io/reforma-as-claras/">
+<meta property="og:title" content="Reforma às Claras"><meta property="og:description" content="Veja o que a reforma tributária muda para o seu caso, com prazos, verificadores e a lei ao lado de cada resposta. Gratuito e sem cadastro.">
+<meta property="og:image" content="https://beladevduarte.github.io/reforma-as-claras/capa.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Página inicial do Reforma às Claras"><meta name="twitter:card" content="summary_large_image">
+<title>Reforma às Claras</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="#inicio">Reforma às Claras</a>
+  <nav aria-label="Seções"><a href="#perfil">Meu caso</a><a href="#produto">Produto</a><a href="#notas">Conferir notas</a><a href="#agenda">Agenda</a><a href="#boatos">Boatos</a><a href="#ajuda">Ajuda</a><a href="#termos">Termos</a></nav>
+</header>
+<main id="conteudo">
+  <p id="velho" class="faixa" hidden></p>
+  <section id="inicio" class="abertura">
+    <h1>A reforma tributária, explicada para o seu caso</h1>
+    <p class="linha">A cobrança dos novos tributos começa em 1º de março de 2027. Veja o que fazer até lá, com a lei ao lado de cada resposta.</p>
+    <figure class="quadro">
+      <svg viewBox="0 0 380 262" role="img" aria-label="De 2027 a 2033, o IBS cresce enquanto ICMS e ISS diminuem: 90% em 2029, 80% em 2030, 70% em 2031, 60% em 2032 e fim em 2033."><rect class="antigo" x="0" y="0" width="50" height="215"/><rect class="novo" x="0" y="218" width="50" height="2"/><text x="25" y="246">2027</text><rect class="antigo" x="55" y="0" width="50" height="215"/><rect class="novo" x="55" y="218" width="50" height="2"/><text x="80" y="246">2028</text><rect class="antigo" x="110" y="0" width="50" height="198"/><rect class="novo" x="110" y="201" width="50" height="19"/><text x="135" y="246">2029</text><rect class="antigo" x="165" y="0" width="50" height="176"/><rect class="novo" x="165" y="179" width="50" height="41"/><text x="190" y="246">2030</text><rect class="antigo" x="220" y="0" width="50" height="154"/><rect class="novo" x="220" y="157" width="50" height="63"/><text x="245" y="246">2031</text><rect class="antigo" x="275" y="0" width="50" height="132"/><rect class="novo" x="275" y="135" width="50" height="85"/><text x="300" y="246">2032</text><rect class="novo" x="330" y="0" width="50" height="220"/><text x="355" y="246">2033</text></svg>
+      <figcaption><span class="ch-antigo">ICMS e ISS</span><span class="ch-novo">IBS</span></figcaption>
+    </figure>
+    <dl class="campos">
+      <div class="largo"><dt>Início da cobrança</dt><dd id="contagem">1º de março de 2027</dd></div>
+      <div><dt>CBS em 2027</dt><dd>10,4%</dd></div>
+      <div><dt>IBS em 2027</dt><dd>0,1%</dd></div>
+      <div><dt>Conteúdo conferido em</dt><dd id="conferido"></dd></div>
+    </dl>
+    <p class="nota">A data vale por decisão do ministro relator no STF. O julgamento recomeça em sessão presencial, sem data marcada.</p>
+  </section>
+  <section id="perfil">
+    <h2>O que muda para mim</h2>
+    <div><p class="rotulo" id="rotulo-caso">Escolha a situação mais parecida com a sua</p>
+    <select id="escolha" aria-labelledby="rotulo-caso"></select>
+    <div id="casos" class="casos" role="group" aria-labelledby="rotulo-caso"></div></div>
+    <div id="resposta" aria-live="polite"></div>
+  </section>
+  <section id="produto">
+    <h2>Meu produto tem alíquota reduzida?</h2>
+    <p>Procure pelo nome ou pelo NCM, o código de oito números que aparece na nota.</p>
+    <label for="busca">Produto ou NCM</label>
+    <input id="busca" type="search" autocomplete="off" placeholder="Ex.: arroz, sabonete ou 1006.30.21">
+    <div id="achados" aria-live="polite"></div>
+    <form id="venda" class="verifica conta">
+      <h3>Calcule CBS e IBS de uma venda</h3>
+      <p>Para empresas no Lucro Presumido, no Lucro Real ou no Simples com pagamento por fora, em vendas de março a dezembro de 2027. Se partir do seu preço de hoje, tire antes o PIS e a Cofins.</p>
+      <div><label for="c-preco">Preço sem CBS e IBS, em reais</label><input id="c-preco" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="c-icms">ICMS ou ISS dentro do preço, em reais</label><input id="c-icms" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="c-red">Redução da alíquota</label><select id="c-red"><option value="0">Sem redução</option><option value="30">30%, várias profissões</option><option value="60">60%, saúde e educação</option><option value="100">100%, cesta básica</option></select></div>
+      <button type="submit" class="botao">Calcular</button>
+      <div id="conta" role="status"></div>
+    </form>
+  </section>
+  <section id="notas">
+    <h2>Conferir notas de compra</h2>
+    <p>Escolha os XMLs das notas de produto e de serviço que recebeu, ou o ZIP que o contador manda. Se só tiver o PDF, o site identifica a nota e prepara o pedido do XML. A leitura acontece neste aparelho: nenhum arquivo é enviado ou guardado.</p>
+    <div class="acoes"><label class="botao" for="arquivos">Escolher XML, PDF ou ZIP</label><input id="arquivos" class="oculto" type="file" accept=".xml,.zip,.pdf,text/xml,application/xml,application/zip,application/pdf" multiple><button type="button" class="botao claro" id="exemplo">Ver com notas de exemplo</button><button type="button" class="botao claro" id="limpar" hidden>Limpar</button></div>
+    <div id="resultado" aria-live="polite"></div>
+    <details><summary>O que é conferido e o que fica de fora</summary>
+      <div class="duas"><div><h3>É conferido</h3><ul><li>Se há destaque de CBS e IBS</li><li>Alíquotas e reduções na data da nota</li><li>Se o cClassTrib combina com o CST e com o NCM</li><li>As contas de cada item e o total</li></ul></div>
+      <div><h3>Não é conferido</h3><ul><li>CBS e IBS de nota que só chegou em PDF</li><li>Se o fornecedor pagou o imposto</li><li>Se a nota foi cancelada depois</li><li>Se o produto recebeu o código certo</li><li>A formação da base de cálculo</li><li>Transporte, energia, telefonia e regimes específicos</li><li>Nota de serviço fora do padrão nacional</li></ul></div></div>
+    </details>
+  </section>
+  <section id="agenda">
+    <h2>Agenda</h2>
+    <div id="datas"></div>
+    <button type="button" class="botao claro" id="ics">Baixar para o meu calendário</button>
+    <h3>Até 2033</h3>
+    <table><thead><tr><th>Ano</th><th>Novos tributos</th><th>ICMS e ISS</th></tr></thead><tbody id="transicao"></tbody></table>
+  </section>
+  <section id="boatos"><h2>O que andam dizendo</h2><div id="lista-boatos"></div></section>
+  <section id="ajuda"><h2>Golpes e ajuda gratuita</h2><h3>Recebeu cobrança, link ou mensagem?</h3><div id="lista-sinais"></div><h3>Onde tirar dúvidas sem pagar</h3><div id="lista-ajuda"></div></section>
+  <section id="termos"><h2>Termos que aparecem na nota</h2><dl id="lista-termos"></dl></section>
+</main>
+<footer>
+  <p class="rodape-marca">Reforma às Claras</p>
+  <div class="rodape-texto">
+  <p>Material informativo e independente, sem vínculo com a Receita Federal ou o Comitê Gestor. Não substitui contador nem advogado. Antes de decidir, confirme na fonte indicada.</p>
+  <p>Tabela de códigos: <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="noopener noreferrer" target="_blank">calculadora de código aberto da Receita Federal</a>, versão <span id="versao"></span>.</p>
+  </div>
+  <div class="autoria">
+    <p>Site criado por <a href="https://beladevduarte.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Isabela Duarte, abrir portfólio">Isabela Duarte</a></p>
+    <p>© 2026 Isabela Duarte. Todos os direitos reservados.</p>
+  </div>
+</footer>
+<script src="dados.js"></script><script src="conteudo.js"></script><script src="regras.js"></script><script src="exemplos.js"></script><script src="app.js"></script>
+</body>
+</html>

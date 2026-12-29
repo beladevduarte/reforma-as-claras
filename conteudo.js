@@ -1,0 +1,98 @@
+/* Textos do guia. Toda afirmação traz a base legal ou a página oficial. */
+(function (g) {
+  var L = {
+    lc214: ['LC 214/2025', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm'],
+    comunicado: ['Comunicado da Receita e do Comitê Gestor', 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs'],
+    cronograma: ['Cronograma das notas fiscais', 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma'],
+    cartilha: ['Cartilha da Receita', 'https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/cartilha-da-receita-federal-tira-duvidas-sobre-a-cbs-e-desmonta-boatos-sobre-a-reforma-tributaria'],
+    prazos: ['Prazos de pagamento em 2027', 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027'],
+    simples: ['Prazos do Simples', 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade'],
+    ec132: ['Emenda Constitucional 132', 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm'],
+    apis: ['APIs da apuração da CBS', 'https://docs.receitafederal.gov.br/apuracao-cbs/'],
+    guiapf: ['Guia da Receita sobre CNPJ de pessoa física', 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica'],
+    locacao: ['Cartilha da Receita sobre locação', 'https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/cartilhas-e-folhetos/cartilhas-da-reforma-tributaria-do-consumo/cartilha_receita_federal_locacao_imoveis.pdf'],
+    lc238: ['LC 238/2026', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm'],
+    cgsn: ['Resolução CGSN 196/2026', 'https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719'],
+    stf: ['Notícia do julgamento', 'https://conjur.com.br/2026-dez-22/dino-pede-destaque-e-interrompe-julgamento-sobre-adiamento-da-reforma-tributaria/'],
+    simulador: ['Página da reforma no Sebrae', 'https://sebrae.com.br/subsites/reforma-tributaria'],
+    cashback: ['Cartilha da Receita sobre cashback', 'https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/cartilhas-e-folhetos/cartilhas-da-reforma-tributaria-do-consumo/cartilha_receita_federal_cashback.pdf'],
+    minimo: ['Decreto 13.219/2026', 'https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm'],
+    golpe: ['Alerta da Receita sobre falsas cobranças', 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/golpes-usam-nome-e-cpf-do-contribuinte-para-simular-cobrancas-da-receita-federal'],
+    portal: ['Portal da reforma na Receita', 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo'],
+    naf: ['Página do NAF na Receita', 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/cidadania-fiscal/naf']
+  };
+  g.CONTEUDO = {
+    conferido: '2026-12-28', links: L,
+    perfis: [
+      { id: 'consumo', nome: 'Compro para mim ou para a minha casa', resumo: 'Você não precisa se cadastrar, declarar nem pagar nada por fora. O imposto já vem na compra.', verificador: 'cashback',
+        agora: ['Nada muda na sua compra. Se a nota mostrar CBS e IBS, é teste: esse valor não pode ser cobrado a mais.'],
+        marco: ['CBS e IBS passam a valer. A CBS entra no lugar de PIS e Cofins, que já estavam nos preços.', 'Alimentos da Cesta Básica Nacional têm alíquota zero. O preço final ainda depende de cada loja.', 'Famílias do CadÚnico com renda de até meio salário mínimo por pessoa recebem parte do imposto de volta. É o cashback, que conta compras feitas a partir de março.', 'Volta toda a CBS de luz, água, esgoto, gás, telefone e botijão de até 13 kg. Nas demais compras com direito, voltam 20%.', 'Cesta básica, bebida alcoólica e cigarro não geram cashback. Compra sem CPF na nota também não.'],
+        perguntas: ['O preço que estou vendo já é o valor final?', 'A nota pode sair com o meu CPF?'], base: [['lc214', 'arts. 112 a 118 e 125'], ['cashback'], ['comunicado'], ['minimo']] },
+      { id: 'autonomo', nome: 'Trabalho por conta, sem CNPJ', resumo: 'Depende de quanto você recebe por ano e de a sua ocupação ser permitida ao MEI.', verificador: 'autonomo',
+        agora: ['Some o que recebeu no ano e veja se a sua ocupação está na lista do MEI.', 'Motorista e entregador de aplicativo contam só 25% do valor bruto recebido.'],
+        marco: ['Com menos de R$ 55 mil em 2027 e ocupação permitida, você pode ser nanoempreendedor: não paga CBS nem IBS. A União também dispensa CNPJ e nota.', 'Acima disso, dá para virar MEI até R$ 110 mil por ano, se a ocupação permitir.', 'Médico, advogado, contador e outras profissões fora da lista do MEI podem ser contribuintes. Nesse caso, entram CNPJ de pessoa física, nota e imposto, com redução de 30% para várias profissões.'],
+        perguntas: ['Minha ocupação está na lista do MEI?', 'Compensa virar MEI para ter INSS?', 'Minha profissão tem alíquota reduzida?'], base: [['guiapf'], ['lc214', 'arts. 26 e 127'], ['lc238', 'art. 2º']] },
+      { id: 'aluguel', nome: 'Recebo aluguel como pessoa física', resumo: 'Quem aluga até 3 imóveis fica de fora, não importa o valor.', verificador: 'aluguel',
+        agora: ['Conte os imóveis alugados e some o que recebeu em 2026. É esse ano que decide 2027.', 'Só entra quem tem as duas coisas juntas: 4 ou mais imóveis e mais de cerca de R$ 260,5 mil por ano.', 'Para quem entra, o CNPJ de pessoa física é exigido desde 1º de janeiro. O imposto de renda continua como hoje.'],
+        marco: ['Quem é contribuinte passa a emitir nota de serviço da locação.', 'A alíquota do aluguel tem redução de 70%. No residencial, ainda se descontam cerca de R$ 651 por imóvel ao mês.', 'Com 4 ou mais imóveis, passar de cerca de R$ 312,6 mil em 2027 inclui você no próprio ano.'],
+        perguntas: ['Meus imóveis contam como distintos?', 'O contrato diz quem paga os novos tributos?', 'Alugo por temporada? Nesse caso a regra é outra.'], base: [['locacao'], ['guiapf'], ['lc214', 'arts. 251, 260 e 261'], ['cronograma']] },
+      { id: 'rural', nome: 'Sou produtor rural, pessoa física', resumo: 'Com receita abaixo de R$ 3,6 milhões por ano, você só paga CBS e IBS se quiser entrar no regime.',
+        agora: ['Confira a receita do ano. O limite de R$ 3,6 milhões é corrigido pela inflação.', 'Abaixo dele, o CNPJ de produtor não é exigido até 31 de dezembro de 2028. O CPF e a inscrição estadual continuam valendo.'],
+        marco: ['Acima do limite, ou por escolha, você apura CBS e IBS e pode descontar o imposto das compras.', 'Quem fica de fora ainda gera um crédito calculado por regra própria para a empresa que compra.'],
+        perguntas: ['Vale a pena entrar no regime para aproveitar créditos?', 'Meus compradores pedem o CNPJ?', 'Minha inscrição estadual está em dia?'], base: [['guiapf'], ['lc214', 'arts. 164 a 168']] },
+      { id: 'mei', nome: 'Tenho MEI', resumo: 'O MEI continua, com valor fixo mensal no DAS, e o limite de faturamento sobe.',
+        agora: ['Para o faturamento de 2026, o limite ainda é R$ 81 mil. Não use o limite novo para o ano que passou.', 'Continue pagando o DAS. Desconfie de cobrança avulsa de CBS ou IBS em nome do MEI.'],
+        marco: ['Em 2027, o limite passa a R$ 110 mil por ano. Em 2028, a R$ 140 mil. A lei condiciona o aumento à previsão no orçamento.', 'O valor fixo continua. Confira o boleto no Portal do Simples Nacional.', 'Empresa que compra de MEI não recebe crédito de CBS e IBS, salvo exceções. Se seus clientes são empresas, o preço pode entrar na conversa.'],
+        perguntas: ['Meus clientes são empresas que tomam crédito?', 'Meu emissor de nota está pronto para março?', 'Ainda faz sentido ficar no MEI?'], base: [['lc238', 'arts. 1º a 3º'], ['cgsn', 'MEI não gera crédito'], ['cartilha']] },
+      { id: 'simples-pessoas', nome: 'Simples Nacional, vendo para pessoas', resumo: 'O Simples continua. Como quem compra é pessoa física, o crédito de imposto pesa pouco na sua venda.',
+        agora: ['Você não precisa destacar CBS e IBS até 28 de fevereiro, se não optou pelo regime regular.', 'Peça ao fornecedor do seu sistema a data da atualização.'],
+        marco: ['As notas passam a ter os novos campos em 1º de março.', 'CBS e IBS continuam dentro do DAS, a menos que você tenha escolhido pagar por fora.'],
+        perguntas: ['Meus produtos estão com o código certo na nota?', 'Faz sentido continuar com CBS e IBS dentro do DAS?'], base: [['lc214', 'arts. 41 e 47, § 9º'], ['comunicado'], ['cronograma']] },
+      { id: 'simples-empresas', nome: 'Simples Nacional, vendo para empresas', resumo: 'Aqui há uma escolha importante: pagar CBS e IBS dentro do DAS ou por fora.', verificador: 'simples',
+        agora: ['Descubra quanto da sua receita vem de empresas que tomam crédito.', 'Dentro do DAS, seu cliente recebe um crédito menor. Por fora, recebe o crédito cheio, e você assume uma rotina mais trabalhosa.', 'A escolha para janeiro a junho de 2027 já foi encerrada.'],
+        marco: ['De 1º a 31 de março, você escolhe para julho a dezembro de 2027. O pedido pode ser cancelado de 1º a 31 de maio.', 'A nota passa a mostrar quanto crédito o cliente recebe.', 'Simule os dois caminhos antes. O Sebrae tem simulador gratuito.'],
+        perguntas: ['Quanto eu pagaria em cada opção, com meus números?', 'Meus principais clientes estão pedindo crédito cheio?', 'O trabalho extra de apurar por fora cabe no meu custo?'], base: [['lc214', 'arts. 41 e 47'], ['cgsn'], ['simples'], ['simulador']] },
+      { id: 'regular', nome: 'Empresa no Lucro Presumido ou Real', resumo: 'É quem mais muda. O desconto do imposto das compras passa a depender, em regra, de ele ter sido pago.',
+        agora: ['Em janeiro e fevereiro, destaque CBS de 10,4% e IBS de 0,1% nas notas, com as reduções que couberem. É teste: não some no total nem cobre do cliente.', 'Confira as notas dos seus fornecedores. Destaque errado hoje é problema de crédito amanhã.', 'PIS, Cofins e IPI seguem iguais até 28 de fevereiro.'],
+        marco: ['Começa a cobrança. O valor estimado da CBS de março vence no último dia útil de abril, e o saldo, no último dia útil de maio.', 'A Receita apresenta a apuração pronta. Sem resposta no prazo, o valor é considerado correto.', 'A Receita recomenda avaliar o recolhimento pelo adquirente, em que a própria empresa paga o imposto da compra, até o pagamento dividido automático funcionar.'],
+        perguntas: ['Quem confere, toda semana, se o crédito das compras apareceu?', 'Quais fornecedores ainda erram o destaque?', 'Nosso caixa aguenta a mudança de prazos?', 'Os contratos tratam dos novos tributos?'], base: [['lc214', 'arts. 27, 36, 46 e 47'], ['prazos'], ['comunicado']] },
+      { id: 'contabil', nome: 'Trabalho em contabilidade', resumo: 'Separe a carteira por perfil e trate primeiro quem compra e vende para empresas.',
+        agora: ['Liste clientes do regime regular que ainda não destacam CBS e IBS em todas as notas.', 'Reveja os códigos cClassTrib dos produtos com alíquota reduzida.', 'Teste a apuração no ambiente piloto da Receita. O ambiente BETA reabre em 4 de janeiro.'],
+        marco: ['Escolha do Simples para o segundo semestre: de 1º a 31 de março, com cancelamento em maio.', 'Separe as compras de MEI: em regra, não geram crédito.', 'O módulo definitivo de ajuste da apuração abre em 16 de abril, para a competência de março.', 'A API da CBS devolve só as alterações dos últimos 8 dias. Consulte ao menos uma vez por semana e guarde o histórico.'],
+        perguntas: ['Quem responde pela apuração de cada cliente antes do prazo?', 'O sistema guarda a data da regra usada em cada cálculo?', 'Quais clientes precisam conversar sobre o Simples antes de março?'], base: [['lc214', 'arts. 46 a 48'], ['cgsn'], ['comunicado'], ['apis']] }
+    ],
+    agenda: [
+      { d: '2027-01-01', t: 'Notas usam CBS de 10,4% e IBS de 0,1%', x: 'Ainda como teste, sem cobrança.', p: ['regular', 'contabil'], b: 'comunicado' },
+      { d: '2027-01-01', t: 'CNPJ para pessoa física que é contribuinte', x: 'Vale para autônomo ou locador que passa dos limites. É só cadastro, não abre empresa.', p: ['autonomo', 'aluguel', 'contabil'], b: 'guiapf' },
+      { d: '2027-01-04', t: 'Reabre o ambiente BETA da Receita', x: 'Para visualizar e testar a apuração.', p: ['regular', 'contabil'], b: 'comunicado' },
+      { d: '2027-02-28', t: 'Último dia do período de teste', x: 'Também é o último dia de PIS e Cofins.', p: [], b: 'comunicado' },
+      { d: '2027-03-01', t: 'Começa a cobrança de CBS, IBS e Imposto Seletivo', x: 'O Simples passa a emitir notas com os novos campos. Locação e condomínio entram na nota de serviço.', p: [], b: 'comunicado', forte: true },
+      { d: '2027-03-31', t: 'Declaração anual do Simples (Defis)', x: 'Referente a 2026. O MEI tem declaração própria, com outro prazo.', p: ['simples-pessoas', 'simples-empresas', 'contabil'], b: 'cgsn' },
+      { d: '2027-03-31', t: 'Fim do mês de escolha do Simples', x: 'Para pagar CBS e IBS por fora de julho a dezembro. O pedido pode ser cancelado de 1º a 31 de maio.', p: ['simples-pessoas', 'simples-empresas', 'contabil'], b: 'cgsn' },
+      { d: '2027-04-16', t: 'Abre o ajuste definitivo da apuração', x: 'Referente à competência de março.', p: ['regular', 'contabil'], b: 'comunicado' },
+      { d: '2027-04-30', t: 'Valor estimado da CBS de março', x: 'Último dia útil do mês seguinte. O saldo de IBS de janeiro a março também pode ser pago até esta data.', p: ['regular', 'contabil'], b: 'prazos' },
+      { d: '2027-05-31', t: 'Saldo definitivo da CBS de março', x: 'Último dia útil do segundo mês seguinte.', p: ['regular', 'contabil'], b: 'prazos' }
+    ],
+    transicao: [['2027 e 2028', 'CBS em vigor, IBS a 0,1%', 'Inteiros'], ['2029', 'IBS sobe', '90%'], ['2030', 'IBS sobe', '80%'], ['2031', 'IBS sobe', '70%'], ['2032', 'IBS sobe', '60%'], ['2033', 'Sistema novo completo', 'Deixam de existir']],
+    boatos: [
+      ['“Quem recebe Bolsa Família tem cashback garantido.”', 'Falso', 'O Bolsa Família não garante nem é exigido. Valem a renda por pessoa, o CadÚnico e o CPF regular.', 'cashback'],
+      ['“Cadastre-se neste link para receber o cashback.”', 'Golpe', 'Não existe cadastro nem taxa. Quem tem direito entra automaticamente.', 'cartilha'],
+      ['“Vão cobrar imposto sobre o Pix.”', 'Falso', 'O tributo incide sobre a venda de bens e serviços, não sobre transferência de dinheiro.', 'cartilha'],
+      ['“A reforma começou em 1º de janeiro de 2027.”', 'Desatualizado', 'A cobrança passou para 1º de março. Páginas antigas, até oficiais, ainda mostram janeiro.', 'comunicado'],
+      ['“A CBS vai ser de 26,5%.”', 'Falso', 'Esse número é uma referência para CBS e IBS somados, no sistema completo. Em 2027, a CBS padrão é 10,4%.', 'cartilha'],
+      ['“Arroz e feijão vão pagar o novo imposto.”', 'Falso', 'Os itens da Cesta Básica Nacional têm alíquota zero.', 'cartilha'],
+      ['“Todo mundo que trabalha por conta terá de abrir empresa.”', 'Falso', 'Diarista, pedreiro, manicure e outros autônomos podem ficar sem CNPJ se receberem menos de R$ 55 mil em 2027. Quem precisa do cadastro não vira empresa.', 'guiapf'],
+      ['“Quem tem uma casa alugada vai pagar o novo imposto.”', 'Falso', 'A pessoa física só paga se alugar 4 ou mais imóveis e também passar de cerca de R$ 260,5 mil por ano.', 'locacao'],
+      ['“O STF derrubou o adiamento.”', 'Falso', 'O julgamento foi interrompido e recomeça em sessão presencial, sem data. Até lá, vale 1º de março.', 'stf']
+    ],
+    sinais: { itens: ['Pressa é sinal de golpe. A Receita não dá prazo de minutos nem oferece desconto para pagar agora.', 'A Receita não envia cobrança, boleto ou link de pagamento por mensagem. Seu nome e CPF corretos não provam que é verdade.', 'Site do governo federal termina em gov.br. Digite o endereço em vez de clicar no link.', 'Dívida real aparece no e-CAC, dentro do site da Receita.', 'Não pague taxa nem envie senha para receber cashback, tirar CNPJ de pessoa física ou “se adaptar” à reforma.'], base: ['golpe', 'cashback'] },
+    ajuda: [
+      ['Todos', 'Receita Federal', 'Cartilhas, perguntas e respostas e vídeos oficiais.', 'portal'],
+      ['Pequenos negócios', 'Sebrae, 0800 570 0800', 'Atendimento gratuito e simulador para o Simples.', 'simulador'],
+      ['Baixa renda e MEI', 'Núcleo de Apoio Contábil e Fiscal (NAF)', 'Atendimento gratuito em faculdades parceiras da Receita. Pergunte se a unidade atende sobre a reforma.', 'naf'],
+      ['Famílias', 'Posto do CadÚnico no seu município', 'Para se inscrever ou atualizar renda e endereço. É esse cadastro que dá acesso ao cashback.', 'cashback']
+    ],
+    termos: [['Cashback', 'Devolução de parte do imposto a famílias de baixa renda inscritas no CadÚnico.'], ['CBS', 'Contribuição federal que substitui PIS e Cofins.'], ['IBS', 'Imposto de estados e municípios que substitui ICMS e ISS aos poucos, até 2032.'], ['Imposto Seletivo', 'Tributo sobre itens nocivos à saúde ou ao meio ambiente, como cigarro e bebida alcoólica.'], ['Crédito', 'Imposto pago nas compras que a empresa desconta do que deve nas vendas.'], ['Destaque', 'Campos da nota que mostram o valor de CBS e IBS.'], ['Split payment', 'Pagamento dividido: o banco separa o imposto na hora em que a venda é paga. Ainda sem data obrigatória.'], ['Nanoempreendedor', 'Pessoa física que trabalha por conta em ocupação permitida ao MEI, sem ser MEI, e recebe menos da metade do limite dele.'], ['RAD', 'Recolhimento pelo adquirente: a empresa que compra paga o imposto daquela compra.'], ['cClassTrib', 'Código de seis números que liga o item da nota à regra da lei.'], ['NCM', 'Código de oito números que identifica a mercadoria.'], ['Apuração assistida', 'Conta do imposto que a Receita apresenta pronta para a empresa conferir.']]
+  };
+  if (typeof module !== 'undefined') module.exports = g.CONTEUDO;
+})(typeof window !== 'undefined' ? window : globalThis);
